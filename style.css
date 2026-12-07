@@ -1,0 +1,303 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=Manrope:wght@400;700;800&display=swap');
+
+:root {
+    color-scheme: dark;
+
+    --green: #a8f06b;
+    --background: #090e1b;
+    --panel: #121b2e;
+    --border: #293852;
+    --muted: #91a0bc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 22px 12px;
+
+    display: grid;
+    place-items: center;
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            #1c2b46,
+            var(--background) 65%
+        );
+
+    color: #f4f7ff;
+    font-family: Manrope, sans-serif;
+}
+
+.app {
+    width: min(100%, 600px);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+
+    margin-bottom: 20px;
+}
+
+.tag {
+    color: var(--green);
+    letter-spacing: 2px;
+
+    font: 11px 'DM Mono', monospace;
+}
+
+h1 {
+    font-size: clamp(30px, 7vw, 43px);
+    letter-spacing: -2px;
+    margin: 7px 0;
+}
+
+h1 em {
+    color: var(--green);
+    font-style: normal;
+}
+
+header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stats {
+    display: flex;
+    gap: 8px;
+}
+
+.stat {
+    background: #10192a;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+
+    padding: 10px;
+    min-width: 75px;
+}
+
+.stat small {
+    display: block;
+    color: var(--muted);
+
+    font: 10px 'DM Mono', monospace;
+}
+
+.stat strong {
+    display: block;
+    color: var(--green);
+
+    font: 700 21px 'DM Mono', monospace;
+    margin-top: 5px;
+}
+
+.game {
+    padding: 13px;
+
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+
+    box-shadow: 0 25px 70px #0005;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+
+    padding: 2px 5px 12px;
+
+    color: var(--muted);
+    font: 11px 'DM Mono', monospace;
+}
+
+.board {
+    position: relative;
+    overflow: hidden;
+
+    border: 1px solid #35445f;
+    border-radius: 14px;
+
+    background: #0a1220;
+}
+
+canvas {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    touch-action: none;
+}
+
+#overlay {
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    text-align: center;
+    padding: 20px;
+
+    background: #070d18dc;
+    backdrop-filter: blur(3px);
+}
+
+#overlay.hidden {
+    display: none;
+}
+
+.overlay-content {
+    max-width: 290px;
+}
+
+h2 {
+    margin: 0 0 8px;
+    font-size: 25px;
+}
+
+#overlay p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+button {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    padding: 12px;
+
+    background: #22304a;
+    color: white;
+
+    font: 700 12px Manrope, sans-serif;
+    cursor: pointer;
+
+    transition: transform 0.12s;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+#start,
+#overlay-start {
+    background: var(--green);
+    color: #12200b;
+    border-color: var(--green);
+}
+
+#overlay-start {
+    padding: 13px 17px;
+}
+
+.buttons {
+    display: flex;
+    gap: 8px;
+
+    margin-top: 12px;
+}
+
+.buttons button {
+    flex: 1;
+}
+
+.bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    margin: 17px 3px;
+}
+
+.instructions strong {
+    color: var(--muted);
+
+    font: 10px 'DM Mono', monospace;
+    letter-spacing: 1px;
+}
+
+.instructions p {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 7px 0;
+}
+
+.mobile-controls {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+}
+
+.mobile-controls div {
+    display: flex;
+    gap: 5px;
+}
+
+.mobile-controls button {
+    width: 40px;
+    height: 36px;
+
+    padding: 0;
+    font-size: 18px;
+}
+
+footer {
+    text-align: center;
+    color: #65748f;
+
+    font: 10px 'DM Mono', monospace;
+    margin-top: 20px;
+}
+
+footer span {
+    color: var(--green);
+    padding: 0 5px;
+}
+
+@media (max-width: 500px) {
+
+    .stats {
+        gap: 4px;
+    }
+
+    .stat {
+        min-width: 61px;
+        padding: 8px;
+    }
+
+    .stat strong {
+        font-size: 18px;
+    }
+
+    .game {
+        padding: 9px;
+    }
+
+    .buttons button {
+        padding: 11px 4px;
+        font-size: 10px;
+    }
+
+    .mobile-controls {
+        display: flex;
+    }
+
+    .bottom {
+        align-items: flex-start;
+    }
+}
+

@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cobrinha Plus</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- PyScript: permite executar Python no navegador -->
+    <link rel="stylesheet"
+          href="https://pyscript.net/releases/2025.3.1/core.css">
+
+    <script type="module"
+            src="https://pyscript.net/releases/2025.3.1/core.js">
+    </script>
+</head>
+
+<body>
+
+    <main class="app">
+
+        <header>
+            <div class="brand">
+                <span class="tag">PYTHON ARCADE</span>
+
+                <h1>Cobrinha <em>Plus</em></h1>
+
+                <p>Coma, cresça e bata seu recorde!</p>
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    <small>PONTOS</small>
+                    <strong id="score">000</strong>
+                </div>
+
+                <div class="stat">
+                    <small>RECORDE</small>
+                    <strong id="best">000</strong>
+                </div>
+            </div>
+        </header>
+
+        <section class="game">
+
+            <div class="game-info">
+                <span id="status">● PRONTO</span>
+                <span id="level">NÍVEL 1</span>
+            </div>
+
+            <div class="board">
+
+                <canvas id="board"
+                        width="420"
+                        height="420">
+                </canvas>
+
+                <div id="overlay">
+                    <div class="overlay-content">
+
+                        <h2 id="overlay-title">
+                            Bora jogar?
+                        </h2>
+
+                        <p id="overlay-text">
+                            Pegue as frutas e evite as paredes
+                            e o próprio corpo.
+                        </p>
+
+                        <button id="overlay-start">
+                            Começar partida →
+                        </button>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="buttons">
+                <button id="start">▶ Iniciar</button>
+                <button id="pause">Ⅱ Pausar</button>
+                <button id="restart">↻ Reiniciar</button>
+            </div>
+
+        </section>
+
+        <section class="bottom">
+
+            <div class="instructions">
+                <strong>CONTROLES</strong>
+
+                <p>
+                    Setas ou W A S D
+                </p>
+
+                <p>
+                    Espaço: pausar
+                </p>
+
+                <p>
+                    Enter: iniciar
+                </p>
+            </div>
+
+            <div class="mobile-controls">
+
+                <button data-dir="up">↑</button>
+
+                <div>
+                    <button data-dir="left">←</button>
+                    <button data-dir="down">↓</button>
+                    <button data-dir="right">→</button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            HTML + CSS + Python
+            <span>•</span>
+            PyScript no navegador
+        </footer>
+
+    </main>
+
+    <script type="py" src="./main.py"></script>
+
+</body>
+</html>
+
